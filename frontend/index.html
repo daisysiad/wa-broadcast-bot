@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WA Group Broadcast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>WA Group Broadcast</h1>
+      <div id="statusBadge" class="badge badge-wait">Memeriksa...</div>
+    </header>
+
+    <!-- Pengaturan Password Akses -->
+    <section class="card auth-bar">
+      <input type="password" id="apiKeyInput" placeholder="Masukkan Password API (default: rahasia123)" />
+      <button id="saveKeyBtn" class="btn-secondary">Simpan</button>
+    </section>
+
+    <!-- Panel Scan QR / Info Akun -->
+    <section class="card" id="connectionCard">
+      <div id="qrSection" class="center hidden">
+        <p class="hint">Buka WhatsApp di HP &rarr; Perangkat Tertaut &rarr; Scan QR ini:</p>
+        <img id="qrImage" alt="QR Code WhatsApp" />
+      </div>
+      <div id="connectedSection" class="row-between hidden">
+        <div>
+          <strong>Nomor Terhubung:</strong>
+          <span id="connectedPhone">-</span>
+        </div>
+        <button id="logoutBtn" class="btn-danger">Putuskan</button>
+      </div>
+      <p id="loadingText" class="hint center">Menghubungkan ke server Render (bisa memakan 30-50 detik jika server baru bangun)...</p>
+    </section>
+
+    <!-- Form Kirim Pesan Massal -->
+    <section class="card">
+      <h2>Kirim Pesan ke Grup</h2>
+
+      <div class="form-group">
+        <div class="row-between">
+          <label>Target Grup (<span id="selectedCount">0</span> dipilih)</label>
+          <button type="button" id="refreshGroupsBtn" class="btn-link">Muat Ulang Grup</button>
+        </div>
+
+        <input type="text" id="searchGroup" placeholder="Cari nama grup..." class="mt-sm" />
+
+        <label class="checkbox-all">
+          <input type="checkbox" id="selectAllGroups" />
+          <strong>Pilih Semua Grup (<span id="totalGroups">0</span>)</strong>
+        </label>
+
+        <div id="groupList" class="group-list">
+          <p class="hint">Hubungkan WhatsApp terlebih dahulu untuk memuat grup.</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="messageInput">Isi Pesan</label>
+        <textarea id="messageInput" rows="5" placeholder="Tulis pesan yang ingin dikirim ke semua grup terpilih..."></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="scheduleInput">Jadwal Kirim (Opsional)</label>
+          <input type="datetime-local" id="scheduleInput" />
+          <small class="hint">Kosongkan untuk kirim sekarang juga.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="delayInput">Jeda Antar Grup (Detik)</label>
+          <input type="number" id="delayInput" value="6" min="3" max="60" />
+          <small class="hint">Minimal 5-10 detik agar aman dari blokir.</small>
+        </div>
+      </div>
+
+      <button id="sendBtn" class="btn-primary">Kirim Pesan Massal</button>
+      <p id="feedbackMsg" class="feedback"></p>
+    </section>
+
+    <!-- Daftar Antrean & Riwayat -->
+    <section class="card">
+      <div class="row-between">
+        <h2>Jadwal &amp; Riwayat Pengiriman</h2>
+        <button id="refreshJobsBtn" class="btn-link">Refresh</button>
+      </div>
+      <div id="jobsList" class="jobs-list">
+        <p class="hint">Belum ada riwayat pengiriman.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
